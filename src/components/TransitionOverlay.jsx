@@ -9,8 +9,8 @@ export default function TransitionOverlay() {
       className={`transition-overlay${transitioning ? " is-active" : ""}`}
       aria-hidden="true"
     >
-      <div className="transition-door transition-door--left"></div>
-      <div className="transition-door transition-door--right"></div>
+      <div className="transition-veil"></div>
+      <div className="transition-crest">◆</div>
     </div>
   );
 }

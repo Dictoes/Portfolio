@@ -1,6 +1,219 @@
 [
   {
+    "name": "EchoRelay: Frostbound",
+    "category": "GAMES & MOBILE",
+    "role": "2D ARPG · HTML5 Canvas & Vanilla JavaScript",
+    "highlights": [
+      "Built from scratch as a mobile-first 2D pixel-art grinding ARPG.",
+      "Explore a walkable Town Lobby for armor, Fatebound builds, and blacksmith upgrades.",
+      "Grind endless boss-rush dungeon floors for rarity-beam loot.",
+      "Use Echo Relay Fusion to summon an auto-casting Phantom Echo and trigger elemental combo bursts when swapping heroes."
+    ],
+    "description": "A mobile-first 2D pixel-art grinding ARPG built from scratch on HTML5 Canvas and Vanilla JavaScript.",
+    "technologies": ["HTML5 Canvas", "JavaScript", "Pixel Art", "Game Dev", "ARPG", "Mobile-First", "Web Audio API"],
+    "github": "#",
+    "demo": "#",
+    "status": "IN PROGRESS"
+  },
+  {
+    "name": "SkillRoot",
+    "category": "WEB & AI",
+    "role": "Open-Source Interactive Learning Platform",
+    "highlights": [
+      "Pairs community-curated JSON learning paths with hands-on proof-of-work checks.",
+      "Features an evolving pixel-art mascot and daily learning streaks.",
+      "Includes a three-question recall boss-battle mini-game."
+    ],
+    "description": "An open-source, zero-account web app that turns self-directed learning into an interactive RPG-style skill tree.",
+    "technologies": ["HTML", "Tailwind CSS", "JavaScript", "SVG"],
+    "github": "#",
+    "demo": "#",
+    "status": "IN PROGRESS"
+  },
+  {
+    "name": "Herin",
+    "category": "WEB & AI",
+    "role": "Solo Full-Stack Builder · Supabase & React Architecture",
+    "highlights": [
+      "Unified PDF storage, study notes, and highlight collections inside a single cross-device workspace.",
+      "Built flashcard and active-recall quiz generators synced dynamically with Supabase persistence.",
+      "Deployed seamlessly on Vercel with clean distraction-free typography and responsive layout support."
+    ],
+    "description": "A calmer, private student workspace built to keep PDFs, study notes, and highlights organized together while turning lesson materials into active flashcards and practice quizzes across devices.",
+    "technologies": ["React", "Vite", "Supabase"],
+    "image": "assets/projects/herin.png",
+    "mobileImage": "assets/projects/herin-mobile.png",
+    "github": "#",
+    "demo": "https://herins.vercel.app/",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "Stillwell",
+    "category": "WEB & AI",
+    "role": "Frontend Architect · Student & Guidance Portals",
+    "highlights": [
+      "Designed calm daily check-in and guided reflection flows prioritizing clarity and emotional safety.",
+      "Built distinct views for student self-reflection and guidance-staff support workflows.",
+      "Styled an adaptive, serene interface in React and Tailwind CSS hosted live on Vercel."
+    ],
+    "description": "A thoughtful student wellbeing sanctuary built for daily reflection, calm check-ins, and accessible human support with dedicated student and guidance-staff portals.",
+    "technologies": ["React", "Vite", "Tailwind CSS"],
+    "image": "assets/projects/stillwell.png",
+    "mobileImage": "assets/projects/stillwell-mobile.png",
+    "github": "#",
+    "demo": "https://stillwell-chi.vercel.app/",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "PalDo",
+    "category": "WEB & AI",
+    "role": "Creator & AI Workflow Integrator · React SPA",
+    "highlights": [
+      "Engineered structured prompting pipelines that transform raw class PDFs into concise reviewers.",
+      "Implemented interactive flashcard decks, self-paced quizzes, and session progress tracking.",
+      "Optimized study pacing so complex technical handouts turn into actionable daily review quests."
+    ],
+    "description": "An AI-powered study workspace that turns class PDFs into structured notes, flexible flashcards, quizzes, and guided study sessions so learning feels like steady progress.",
+    "technologies": ["React", "Vite", "AI Workflows"],
+    "image": "assets/projects/paldo.png",
+    "mobileImage": "assets/projects/paldo-mobile.png",
+    "github": "#",
+    "demo": "https://pal-do-eta.vercel.app/",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "JNOTALY",
+    "category": "WEB & AI",
+    "role": "Sole Developer & Content Author · Engineering Hub",
+    "highlights": [
+      "Authored and structured 7 engineering subjects, 17 focused topics, and 382 practice questions.",
+      "Built quiz, flashcard, and note modes from scratch using vanilla HTML, CSS, and JavaScript.",
+      "Shipped a fast static study portal on Vercel used for exam preparation and concept reinforcement."
+    ],
+    "description": "Every adventurer needs a way to prepare. Built as an interactive engineering study hub featuring 7 subjects, 17 topics, and 382 practice questions across study notes, quizzes, and flashcards.",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "image": "assets/projects/jnotaly.png",
+    "mobileImage": "assets/projects/jnotaly-mobile.png",
+    "github": "#",
+    "demo": "https://jnotaly.vercel.app/",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "Developer Portfolio v1.0",
+    "category": "WEB & AI",
+    "role": "Designer & Developer · Classic Pixel-RPG Edition",
+    "highlights": [
+      "Created a retro pixel-RPG interactive menu system with Web Audio SFX and background score controls.",
+      "Structured JSON-driven screens for skills, projects, quests, and equipment loadouts.",
+      "Delivered keyboard-first accessibility, reduced-motion mode, and GitHub Pages/Vercel subpath safety."
+    ],
+    "description": "The classic Pixel-RPG edition of my interactive developer portfolio featuring gold-framed quest selection, character stats, experience chronicles, project logs, and ambient audio.",
+    "technologies": ["React", "Vite", "Custom CSS"],
+    "image": "assets/projects/portfolio-v1.png",
+    "mobileImage": "assets/projects/portfolio-v1-mobile.png",
+    "github": "#",
+    "demo": "https://johnbenedictnacua.vercel.app/",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "TULAY",
+    "category": "WEB & AI",
+    "role": "Co-Designer & Pitcher · Philippine Startup Challenge 2026",
+    "highlights": [
+      "Collaborated with teammates to ideate, wireframe, and prototype a startup solution under competition deadlines.",
+      "Constructed clickable multi-screen flows and reusable components in Figma.",
+      "Refined storytelling, problem framing, and user journey validation through startup pitching."
+    ],
+    "description": "Bridge ideas into interactive reality. Designed as our team's interactive Figma prototype for the Philippine Startup Challenge Ideathon 2026—while we didn't make the Top 25, building and pitching TULAY sharpened my UI/UX design, rapid prototyping, and startup problem-solving craft.",
+    "technologies": ["Figma", "UI/UX Design", "Prototyping"],
+    "image": "assets/projects/tulay.png",
+    "desktopImage": "assets/projects/tulay-web-preview.png",
+    "mobileImage": "assets/projects/tulay-mobile.png",
+    "github": "#",
+    "demo": "https://www.figma.com/proto/1V3apU1cJp1gGBY1fKALAv/TULAY---Prototype?node-id=9-22616&starting-point-node-id=9%3A22616",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "ParkMe",
+    "category": "WEB & AI",
+    "role": "Full-Stack Django Developer · Auth & Relational Modeling",
+    "highlights": [
+      "Implemented private per-account vehicle management and role-aware Django views backed by PostgreSQL.",
+      "Built fast stall logging (facility, floor, zone, stall) paired with an active countdown reminder timer.",
+      "Applied relational schema discipline to ensure clean separation of user parking records."
+    ],
+    "description": "A Django parking logbook web app built so drivers can save their parking facility, floor, zone, and stall in seconds, set a countdown timer, and manage registered vehicles privately by account role.",
+    "technologies": ["Python", "Django", "PostgreSQL"],
+    "image": "assets/projects/parkme.png",
+    "github": "#",
+    "demo": "#",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "CampusConnect",
+    "category": "WEB & AI",
+    "role": "Backend & Portal Developer · Django Multi-Role System",
+    "highlights": [
+      "Built authenticated portal workflows supporting Student, Instructor, and Administrator roles.",
+      "Designed personalized dashboard views, profile management forms, and permission-guarded routes.",
+      "Connected cleanly to SQLite with Django templates and modular server-side routing."
+    ],
+    "description": "A Django campus community portal featuring account registration, role-based access for students, instructors, and administrators, profile management, and personalized dashboards.",
+    "technologies": ["Python", "Django", "SQLite"],
+    "image": "assets/projects/campusconnect.png",
+    "github": "#",
+    "demo": "#",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "Connect Forum",
+    "category": "WEB & AI",
+    "description": "A clean dark-mode React discussion forum where users can sign in, search threads, publish new posts, and share replies across topic conversations.",
+    "technologies": ["React", "JavaScript", "CSS"],
+    "image": "assets/projects/forum.png",
+    "github": "#",
+    "demo": "#",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "Student Progress Lab",
+    "category": "WEB & AI",
+    "description": "A React student academic overview dashboard displaying learner profiles alongside course cards tracking units, point scores, adviser details, and Passing/At-Risk status.",
+    "technologies": ["React", "Vite", "CSS"],
+    "image": "assets/projects/student-progress-lab.png",
+    "github": "#",
+    "demo": "#",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "Task Queue Simulator",
+    "category": "WEB & AI",
+    "description": "An interactive React queue scheduling simulator that generates and admits tasks into a High Priority queue or parallel Regular queues with real-time animated duration progress bars.",
+    "technologies": ["React", "JavaScript", "CSS"],
+    "image": "assets/projects/task-queue-sim.png",
+    "github": "#",
+    "demo": "#",
+    "status": "COMPLETED"
+  },
+  {
+    "name": "Color Sequence Lab",
+    "category": "WEB & AI",
+    "description": "An interactive React grid puzzle challenge built with Vite where players memorize a 9-tile color sequence and uncover matching tiles across a 3x3 board.",
+    "technologies": ["React", "Vite", "JavaScript"],
+    "image": "assets/projects/color-sequence.png",
+    "github": "#",
+    "demo": "#",
+    "status": "COMPLETED"
+  },
+  {
     "name": "Stratagem",
+    "category": "GAMES & MOBILE",
+    "role": "Game Programmer · Java & LibGDX Team Project",
+    "highlights": [
+      "Co-developed core tactical turn mechanics and battlefield state handling inside LibGDX.",
+      "Practiced Git collaboration, module ownership, and resolving gameplay edge cases as a team.",
+      "Strengthened object-oriented Java architecture across entity rendering and input loops."
+    ],
     "description": "Your tactical mission begins here. Strategize across the battlefield, plan each turn carefully, and outmaneuver your opponents. I joined the development team and worked directly on the game's code.",
     "technologies": ["Java", "LibGDX"],
     "image": "assets/projects/stratagem.jpg",
@@ -10,24 +223,24 @@
   },
   {
     "name": "VaultByte",
+    "category": "GAMES & MOBILE",
+    "role": "Android Developer · Kotlin & On-Device Storage",
+    "highlights": [
+      "Built native Android screens and structured navigation flows using Kotlin and XML layouts.",
+      "Focused on local data persistence and reliable offline-first record handling on mobile devices.",
+      "Reinforced mobile lifecycle discipline and clean separation between UI and storage logic."
+    ],
     "description": "A secure storage mission awaits. VaultByte was built as an Android application focused on keeping data stored safely on the device.",
     "technologies": ["Kotlin", "Android", "XML"],
     "image": "assets/projects/vaultbyte.png",
-    "github": "#",
-    "demo": "#",
-    "status": "COMPLETED"
-  },
-  {
-    "name": "JNOTALY",
-    "description": "Every adventurer needs a way to prepare. JNOTALY is my first solo project, transforming engineering review notes into structured reviewers and quizzes so students can study and test their knowledge.",
-    "technologies": ["HTML", "CSS", "JavaScript"],
-    "image": "assets/projects/jnotaly.jpg",
+    "mobileImage": "assets/projects/vaultbyte-mobile.png",
     "github": "#",
     "demo": "#",
     "status": "COMPLETED"
   },
   {
     "name": "Patutim",
+    "category": "GAMES & MOBILE",
     "description": "Survival is the objective. Manage your resources, plan each move, and navigate the grid carefully if you want to make it through.",
     "technologies": ["Java", "LibGDX"],
     "github": "#",
@@ -36,21 +249,25 @@
   },
   {
     "name": "Room Management System",
+    "category": "SYSTEMS",
     "description": "Your assignment: keep the rooms in order. Manage bookings, check availability, and prevent scheduling conflicts before they become a problem.",
     "technologies": ["PHP", "MySQL", "JavaScript"],
     "github": "#",
     "demo": "#",
     "status": "COMPLETED"
   },
-  { "name": "Book Management System", 
-    "description": "The library needs an organized keeper. Track books, manage inventory, and keep availability under control through this web-based system.", 
-    "technologies": ["PHP", "MySQL", "JavaScript"], 
-    "github": "#", 
-    "demo": "#", 
-    "status": "COMPLETED" 
+  {
+    "name": "Book Management System",
+    "category": "SYSTEMS",
+    "description": "The library needs an organized keeper. Track books, manage inventory, and keep availability under control through this web-based system.",
+    "technologies": ["PHP", "MySQL", "JavaScript"],
+    "github": "#",
+    "demo": "#",
+    "status": "COMPLETED"
   },
   {
     "name": "GUI Calculator",
+    "category": "SYSTEMS",
     "description": "A simple calculation quest. Enter your numbers, perform the required operations, and let the interface handle the rest.",
     "technologies": ["Java", "Swing"],
     "github": "#",
@@ -59,6 +276,7 @@
   },
   {
     "name": "GUI Vending Machine",
+    "category": "SYSTEMS",
     "description": "An old guild project from my Grade 11 days. This vending machine simulation uses a graphical interface to recreate the process of selecting and purchasing an item.",
     "technologies": ["Java", "Swing"],
     "github": "#",
@@ -67,6 +285,7 @@
   },
   {
     "name": "Networking Projects",
+    "category": "SYSTEMS",
     "description": "Enter the network lab. Configure Cisco devices, build your topologies, and put your networking knowledge to the test.",
     "technologies": ["Cisco IOS", "Packet Tracer"],
     "github": "#",
