@@ -1,2 +1,6 @@
 .vercel
+/.agents/
+/AGENTS.md
+/supabase/.temp/
 .env*
+!.env.example
