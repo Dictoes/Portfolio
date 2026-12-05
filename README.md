@@ -1,183 +1,91 @@
-# John Benedict B. Nacua — Developer Portfolio (Pixel RPG Edition, React)
+# John Benedict B. Nacua | Developer Portfolio
 
-This is a React + Vite refactor of the original plain HTML/CSS/JS pixel-art RPG
-developer portfolio. Same look, same behavior, same data files — now built as
-proper React components instead of hand-written DOM manipulation.
+An interactive dark-fantasy RPG portfolio built with React and Vite. Explore my experience, projects, skills, achievements, and contact information through a keyboard-friendly game-inspired interface.
 
----
+## Live site
 
-## 1. What changed from the original
+After GitHub Pages deployment completes, visit [dictoes.github.io/Portfolio](https://dictoes.github.io/Portfolio/).
 
-- **Framework**: plain HTML/CSS/JS → **React 18 + Vite**.
-- **Screens** (`Profile`, `Skills`, `Projects`, `Inventory`, `Quests`, `Contact`)
-  are now components in `src/components/screens/`, instead of `innerHTML`
-  string templates in `script.js`.
-- **State** (current screen, mute, reduce-motion, settings modal, the door
-  transition effect) lives in `src/context/AppContext.jsx`, a React Context +
-  provider, instead of a single global `state` object plus manual DOM queries.
-- **Data loading**: `skills.json`, `projects.json`, and `quests.json` are now
-  imported directly as ES modules (`import skills from "../data/skills.json"`)
-  instead of being fetched at runtime with `fetch()`. This means **the old
-  "you must use Live Server, opening index.html directly won't work" limitation
-  is gone** — Vite bundles the JSON at build time, so there's no `file://`
-  CORS issue to work around, and no fallback data needed.
-- **XSS-escaping helpers** (`escapeHTML` / `escapeAttr`) are gone — React
-  escapes all text content by default.
-- **Sound effects** are triggered directly from the relevant `onClick` /
-  `onMouseEnter` handlers instead of a global `document` click/mouseover
-  listener that looked for `data-sound` attributes.
-- The pixel/stone visual design, all CSS, and all animations are carried
-  over **unchanged** in `src/index.css`.
+## Features
 
-The folder structure, JSON schema, and everything described below in "how to
-edit content" is otherwise identical to the original — if you've already
-customized `data/skills.json` etc. from the original project, you can drop
-those files straight into `src/data/`.
+- Character profile, experience journal, project gallery, skill tree, achievements, and contact sections.
+- Interactive portfolio assistant powered by a Supabase Edge Function.
+- Keyboard navigation, sound controls, and reduced-motion support.
+- Responsive layout with project and certificate previews.
 
----
+## Tech stack
 
-## 2. Folder structure
+- React 18
+- Vite 5
+- JavaScript (ES modules)
+- CSS
+- Supabase Edge Functions for the optional portfolio assistant
 
-```
-react-portfolio/
-├── index.html                 <- Vite entry HTML (loads Google Fonts + src/main.jsx)
-├── package.json
-├── vite.config.js
-├── README.md
-│
-├── public/
-│   └── assets/
-│       ├── profile.jpg        <- put your photo here (not included)
-│       ├── favicon.png        <- optional, not included
-│       ├── sounds/            <- optional UI sounds, not included
-│       │   ├── click.mp3
-│       │   ├── hover.mp3
-│       │   └── select.mp3
-│       └── projects/          <- optional project screenshots, not included
-│
-└── src/
-    ├── main.jsx                     <- React root
-    ├── App.jsx                      <- top-level component + keyboard shortcuts
-    ├── index.css                    <- all styling (unchanged from the original)
-    ├── context/
-    │   └── AppContext.jsx           <- global app state (nav, sound, settings, transitions)
-    ├── data/
-    │   ├── skills.json
-    │   ├── projects.json
-    │   ├── quests.json
-    │   └── inventory.js             <- fixed equipment list (was hardcoded in script.js)
-    └── components/
-        ├── TitleScreen.jsx
-        ├── AppShell.jsx
-        ├── Nav.jsx
-        ├── SettingsModal.jsx
-        ├── TransitionOverlay.jsx
-        └── screens/
-            ├── ProfileScreen.jsx
-            ├── SkillsScreen.jsx
-            ├── ProjectsScreen.jsx
-            ├── InventoryScreen.jsx
-            ├── QuestsScreen.jsx
-            └── ContactScreen.jsx
-```
+## Run locally
 
----
-
-## 3. Running it
+For an existing local copy of the project, use Node.js 20 or later:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Then open the local URL Vite prints (usually `http://localhost:5173`).
+Open the local URL printed by Vite, usually `http://localhost:5173`.
 
-To build for production:
+To create and preview a production build:
 
 ```bash
 npm run build
-npm run preview   # to test the production build locally
+npm run preview
 ```
 
----
+### Optional assistant configuration
 
-## 4. Where to put your picture
+The portfolio works without assistant configuration. To enable Xyph AI locally, copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
-Save a **square** photo as:
+PowerShell:
 
+```powershell
+Copy-Item .env.example .env.local
 ```
-public/assets/profile.jpg
+
+macOS/Linux:
+
+```bash
+cp .env.example .env.local
 ```
 
-No code changes needed. If the file isn't there, a pixel-art
-`[ INSERT PHOTO ]` placeholder shows automatically (this is now handled by
-React state in `ProfileScreen.jsx` via the image's `onError` handler, instead
-of an inline `onerror=""` attribute).
+For GitHub Pages, add those variable names under **Settings → Secrets and variables → Actions → Variables**. Vite variables are included in browser code: use only the Supabase publishable key, never a service-role key or Gemini API key. Keep provider secrets in Supabase Edge Function Secrets.
 
----
+## Deploy to GitHub Pages
 
-## 5. How to change your name and info
+The workflow in `.github/workflows/deploy-pages.yml` builds and deploys the site when changes are pushed to `main`, or when manually started from the GitHub Actions tab. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
 
-Search the codebase for `[YOUR NAME]`. It appears in:
+The production build uses the `/Portfolio/` base path. If you rename the GitHub repository, update the base path in `vite.config.js` to match.
 
-- `index.html` (`<title>`)
-- `src/components/TitleScreen.jsx`
-- `src/components/screens/ProfileScreen.jsx`
-- `src/components/AppShell.jsx` (header)
+## Updating portfolio content
 
-Also update `[YOUR ROLE]` and `[YOUR LOCATION]` the same way, wherever you
-find them.
+- Projects: `src/data/projects.json`
+- Skills: `src/data/skills.json`
+- Quests: `src/data/quests.json`
+- Inventory loadout: `src/data/inventory.js`
+- Experience entries: `src/components/screens/ExperienceScreen.jsx`
+- Profile and contact copy: `src/components/screens/ProfileScreen.jsx` and `src/components/screens/ContactScreen.jsx`
+- Images and other static media: `public/assets/`
 
-The **LEVEL**, **CLASS**, and stat text in `ProfileScreen.jsx` are plain JSX —
-edit the values directly.
+For project images, place files in `public/assets/projects/` and use paths such as `assets/projects/example.png` in the project data. Keep asset paths relative so they also work under GitHub Pages' `/Portfolio/` path.
 
----
+## Controls
 
-## 6. How to change your skills / projects / quests
+| Key | Action |
+| --- | --- |
+| Arrow keys | Move through the title menu |
+| Enter / Space | Select the title menu option |
+| `1`–`6` | While inside the portfolio, open Character, Experience, Projects, Skills, Achievements, or Contact |
+| `Q` / `E` | Move to the previous or next section |
+| `Z` / `C` | Change filters while on the Experience screen |
+| `Esc` | Return to the title screen |
+| `M` | Toggle sound effects |
+| `S` | Open settings |
 
-Same as the original — edit the JSON files in `src/data/`:
-
-- `skills.json` — `level` (0–100) controls the skill bar fill; entries with
-  `level >= 90` render as "unique" rarity, `>= 75` as "rare", otherwise
-  "common". Add/remove/reorder entries freely.
-- `projects.json` — `image` should point to a file in `public/assets/projects/`
-  (referenced from the project root, e.g. `/assets/projects/myproject.png`).
-  Leave `github`/`demo` as `"#"` to hide that link button. `status` of
-  `"COMPLETED"` renders green, `"IN PROGRESS"` renders gold.
-- `quests.json` — `status` must be `"completed"`, `"active"`, or `"locked"`.
-
-No JavaScript editing required for any of the above — each screen rebuilds
-itself from the JSON automatically.
-
-To edit the fixed inventory/equipment list, edit `src/data/inventory.js`.
-
----
-
-## 7. Controls
-
-- **Mouse / touch:** click anything — nav buttons, title menu items, skill
-  cards, inventory items.
-- **Keyboard**, once inside the portfolio:
-  - `1`–`6` → jump to Profile / Skills / Projects / Inventory / Quests / Contact
-  - `Esc` → return to the Title screen
-  - `M` → mute/unmute sound
-- **Title screen:** press `Enter` to start, or use arrow keys to move the
-  selection cursor.
-
----
-
-## 8. Sound (optional)
-
-The site is wired to play `public/assets/sounds/click.mp3`, `hover.mp3`, and
-`select.mp3` on relevant interactions, but works fine with no sound files
-present — missing audio fails silently. Drop your own short, royalty-free UI
-sound effects into `public/assets/sounds/` using those exact filenames.
-
----
-
-## 9. Customizing colors and fonts
-
-All design tokens (colors, fonts, spacing) live at the top of `src/index.css`
-under `:root { ... }`, exactly as in the original.
-"# Portfolio" 
-# Portfolio
+Soundtrack and settings controls are also available in the interface.
