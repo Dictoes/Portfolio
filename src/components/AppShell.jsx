@@ -5,21 +5,23 @@ import ProfileScreen from "./screens/ProfileScreen.jsx";
 import SkillsScreen from "./screens/SkillsScreen.jsx";
 import ProjectsScreen from "./screens/ProjectsScreen.jsx";
 import InventoryScreen from "./screens/InventoryScreen.jsx";
+import CertificatesScreen from "./screens/CertificatesScreen.jsx";
 import ExperienceScreen from "./screens/ExperienceScreen.jsx";
 import ContactScreen from "./screens/ContactScreen.jsx";
 import MusicToggle from "./MusicToggle.jsx";
-
-const ACTIVE_QUESTS = {
-  profile: "Explore the developer's journey",
-  skills: "Review the skill archive",
-  projects: "Inspect completed project quests",
-  inventory: "Unlock the skill paths",
-  quests: "Review experience milestones",
-  contact: "Establish communication",
-};
+import PortfolioAssistant from "./PortfolioAssistant.jsx";
 
 export default function AppShell() {
-  const { showTitle, currentScreen, reduceMotion } = useApp();
+  const {
+    showTitle,
+    currentScreen,
+    reduceMotion,
+    muted,
+    toggleMuted,
+    openSettings,
+    returnToTitle,
+    playSound,
+  } = useApp();
 
   useEffect(() => {
     const appMain = document.getElementById("app-main");
@@ -34,18 +36,53 @@ export default function AppShell() {
 
   return (
     <div id="app-shell" className="app-shell" hidden={showTitle}>
-      <header className="app-header">
-        <div>
-          <span className="app-header__eyebrow">MY DEVELOPER JOURNEY</span>
-          <span className="app-header__title">PORTFOLIO OVERWORLD</span>
+      {/* Living Dark-Fantasy Ambient Background Stage */}
+      <div className="rpg-ambient-bg" data-realm={currentScreen} aria-hidden="true">
+        <div className="rpg-bg-realm-glow"></div>
+        <div className="rpg-bg-mist rpg-bg-mist--one"></div>
+        <div className="rpg-bg-mist rpg-bg-mist--two"></div>
+        <div className="rpg-bg-sigil">
+          <svg viewBox="0 0 600 600" className="rpg-bg-sigil__outer">
+            <circle cx="300" cy="300" r="260" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="6 10" />
+            <circle cx="300" cy="300" r="228" fill="none" stroke="currentColor" strokeWidth="0.7" />
+            <polygon points="300,32 532,434 68,434" fill="none" stroke="currentColor" strokeWidth="0.6" />
+          </svg>
+          <svg viewBox="0 0 600 600" className="rpg-bg-sigil__inner">
+            <circle cx="300" cy="300" r="176" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 12" />
+            <polygon points="300,520 510,160 90,160" fill="none" stroke="currentColor" strokeWidth="0.6" />
+            <circle cx="300" cy="300" r="118" fill="none" stroke="currentColor" strokeWidth="0.8" />
+          </svg>
         </div>
-        <div className="app-header__quest" aria-live="polite">
-          <span>ACTIVE QUEST</span>
-          <strong>{ACTIVE_QUESTS[currentScreen] || ACTIVE_QUESTS.profile}</strong>
-        </div>
-        <div className="app-header__actions">
+        <div className="rpg-bg-embers rpg-bg-embers--far"></div>
+        <div className="rpg-bg-embers rpg-bg-embers--near"></div>
+      </div>
+
+      <header className="rpg-topbar">
+        <Nav />
+
+        <div className="rpg-topbar__right">
           <MusicToggle />
-          <span className="app-header__level">LV. 21 DEVELOPER</span>
+          <button
+            type="button"
+            className={`rpg-topbar__btn${muted ? " is-muted" : ""}`}
+            aria-pressed={muted}
+            title={muted ? "Unmute SFX (M)" : "Mute SFX (M)"}
+            onClick={toggleMuted}
+          >
+            {muted ? "SFX OFF" : "SFX ON"}
+          </button>
+          <button
+            type="button"
+            className="rpg-topbar__btn rpg-topbar__btn--gear"
+            title="Settings (S)"
+            aria-label="Open Settings"
+            onClick={() => {
+              playSound("click");
+              openSettings();
+            }}
+          >
+            ⚙
+          </button>
         </div>
       </header>
 
@@ -62,6 +99,9 @@ export default function AppShell() {
         <section className={screenClass("inventory")} data-screen="inventory" id="screen-inventory">
           <InventoryScreen />
         </section>
+        <section className={screenClass("certificates")} data-screen="certificates" id="screen-certificates">
+          <CertificatesScreen />
+        </section>
         <section className={screenClass("quests")} data-screen="quests" id="screen-experience">
           <ExperienceScreen />
         </section>
@@ -70,9 +110,39 @@ export default function AppShell() {
         </section>
       </main>
 
-      <Nav />
+      <footer className="rpg-keybar" aria-label="Keyboard controls">
+        <button
+          type="button"
+          className="rpg-keybar__item"
+          onClick={() => {
+            playSound("click");
+            returnToTitle();
+          }}
+        >
+          <kbd>ESC</kbd> <span>Title</span>
+        </button>
+        <span className="rpg-keybar__item">
+          <kbd>Q / E</kbd> <span>Switch Tab</span>
+        </span>
+        <span className="rpg-keybar__item">
+          <kbd>1 - 6</kbd> <span>Jump</span>
+        </span>
+        <button type="button" className="rpg-keybar__item" onClick={toggleMuted}>
+          <kbd>M</kbd> <span>{muted ? "Unmute" : "Mute"}</span>
+        </button>
+        <button
+          type="button"
+          className="rpg-keybar__item"
+          onClick={() => {
+            playSound("click");
+            openSettings();
+          }}
+        >
+          <kbd>S</kbd> <span>Settings</span>
+        </button>
+      </footer>
 
-      <p className="controls-hint">KEYS: 1-5 SECTIONS &middot; ESC TITLE &middot; M MUTE</p>
+      <PortfolioAssistant />
     </div>
   );
 }

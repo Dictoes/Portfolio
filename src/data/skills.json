@@ -74,5 +74,89 @@
     "level": 70,
     "description": "Video editing with clips, transitions, text, effects, audio, and overall presentation.",
     "icon": "video"
+  },
+  {
+    "name": "REACT",
+    "category": "UI Architecture",
+    "level": 85,
+    "description": "Component-driven single-page web applications using hooks, context state, and modern React workflows."
+  },
+  {
+    "name": "TAILWIND",
+    "category": "Utility Styling",
+    "level": 82,
+    "description": "Rapid responsive UI composition with Tailwind utility tokens, clean spacing, and adaptive dark/light themes."
+  },
+  {
+    "name": "PYTHON",
+    "category": "Backend & Data",
+    "level": 80,
+    "description": "Django web backends, scripting, automation, and foundational data analysis with Pandas and ML workflows."
+  },
+  {
+    "name": "SPRING BOOT",
+    "category": "Java Backend",
+    "level": 72,
+    "description": "Structured Java REST services, dependency injection, and server-side application architecture."
+  },
+  {
+    "name": "SQL",
+    "category": "Relational Queries",
+    "level": 78,
+    "description": "Relational schema modeling, joins, aggregations, and queries across MySQL, PostgreSQL, and SQLite."
+  },
+  {
+    "name": "SUPABASE",
+    "category": "Cloud Backend",
+    "level": 78,
+    "description": "Managed Postgres, authentication, storage, and real-time data syncing for student web applications."
+  },
+  {
+    "name": "VERCEL",
+    "category": "Cloud Deployment",
+    "level": 84,
+    "description": "Zero-friction continuous web deployment, preview builds, and production hosting for React & Vite projects."
+  },
+  {
+    "name": "GEMINI",
+    "displayName": "ASTRAL ORACLE · GEMINI",
+    "category": "Arcane Oracle",
+    "level": 90,
+    "description": "Summoned for multimodal reasoning, UI/system architecture exploration, code synthesis, and fast problem decomposition."
+  },
+  {
+    "name": "CHATGPT",
+    "displayName": "TOME SAGE · CHATGPT",
+    "category": "Arcane Oracle",
+    "level": 88,
+    "description": "Consulted as a versatile engineering partner for brainstorming architectures, drafting specs, and debugging tricky logic."
+  },
+  {
+    "name": "CLAUDE",
+    "displayName": "DEEP WEAVER · CLAUDE",
+    "category": "Arcane Oracle",
+    "level": 90,
+    "description": "Channeled for thoughtful code refactoring, long-context codebase reasoning, clean front-end craft, and nuanced reviews."
+  },
+  {
+    "name": "GROK",
+    "displayName": "VOID SEER · GROK",
+    "category": "Arcane Oracle",
+    "level": 80,
+    "description": "Tapped for rapid technical lookups, alternative angles on engineering questions, and real-time perspective checks."
+  },
+  {
+    "name": "DEEPSEEK",
+    "displayName": "ABYSSAL SCHOLAR · DEEPSEEK",
+    "category": "Arcane Oracle",
+    "level": 82,
+    "description": "Engaged for step-by-step algorithmic reasoning, logic verification, and deep technical problem walkthroughs."
+  },
+  {
+    "name": "COPILOT",
+    "displayName": "VSCODE FAMILIAR · COPILOT",
+    "category": "Arcane Oracle",
+    "level": 88,
+    "description": "Embedded directly inside VS Code as an inline forge companion for fast boilerplate completion and iterative coding."
   }
 ]

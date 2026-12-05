@@ -1,22 +1,34 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { assetUrl } from "../utils/assetUrl.js";
 
 const AppContext = createContext(null);
 
 const SOUND_FILES = {
-  click: "/assets/sounds/click.mp3",
-  hover: "/assets/sounds/hover.mp3",
-  select: "/assets/sounds/select.mp3",
+  click: assetUrl("assets/sounds/click.mp3"),
+  hover: assetUrl("assets/sounds/hover.mp3"),
+  select: assetUrl("assets/sounds/select.mp3"),
 };
 
 const TRANSITION_DURATION = 720;
 const TRANSITION_SWAP_AT = 360;
-const MUSIC_FILE = "/assets/audio/rpg-theme.mp3";
+const MUSIC_FILE = assetUrl("assets/audio/rpg-theme.mp3");
 const MUSIC_VOLUME = 0.25;
 const MUSIC_FADE_DURATION = 500;
 
+const VALID_SCREENS = new Set(["profile", "skills", "projects", "inventory", "certificates", "quests", "contact"]);
+
+function getInitialScreenParam() {
+  try {
+    const param = new URLSearchParams(window.location.search).get("screen");
+    return param && VALID_SCREENS.has(param) ? param : null;
+  } catch {
+    return null;
+  }
+}
+
 export function AppProvider({ children }) {
-  const [showTitle, setShowTitle] = useState(true);
-  const [currentScreen, setCurrentScreen] = useState("profile");
+  const [showTitle, setShowTitle] = useState(() => !getInitialScreenParam());
+  const [currentScreen, setCurrentScreen] = useState(() => getInitialScreenParam() || "profile");
   const [muted, setMuted] = useState(() => {
     try {
       return window.localStorage.getItem("soundEnabled") === "false";
@@ -28,6 +40,8 @@ export function AppProvider({ children }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const [focusedProject, setFocusedProject] = useState(null);
+  const [focusedCertId, setFocusedCertId] = useState(null);
   const [musicEnabled, setMusicEnabled] = useState(() => {
     try {
       return window.localStorage.getItem("musicEnabled") !== "false";
@@ -184,6 +198,25 @@ export function AppProvider({ children }) {
   const openSettings = useCallback(() => setSettingsOpen(true), []);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
 
+  const openProject = useCallback(
+    (projectName) => {
+      setFocusedProject(projectName);
+      showScreen("projects");
+    },
+    [showScreen]
+  );
+
+  const openCertificate = useCallback(
+    (certId) => {
+      setFocusedCertId(certId);
+      showScreen("certificates");
+    },
+    [showScreen]
+  );
+
+  const clearFocusedProject = useCallback(() => setFocusedProject(null), []);
+  const clearFocusedCertId = useCallback(() => setFocusedCertId(null), []);
+
   const value = {
     showTitle,
     currentScreen,
@@ -193,6 +226,8 @@ export function AppProvider({ children }) {
     settingsOpen,
     transitioning,
     announcement,
+    focusedProject,
+    focusedCertId,
     playSound,
     startMusic,
     toggleMusic,
@@ -203,6 +238,10 @@ export function AppProvider({ children }) {
     toggleReduceMotion,
     openSettings,
     closeSettings,
+    openProject,
+    openCertificate,
+    clearFocusedProject,
+    clearFocusedCertId,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
