@@ -4,7 +4,7 @@ An interactive dark-fantasy RPG portfolio built with React and Vite. Explore my 
 
 ## Live site
 
-After GitHub Pages deployment completes, visit [dictoes.github.io/Portfolio](https://dictoes.github.io/Portfolio/).
+Visit the live portfolio at [johnbenedictnacua.vercel.app](https://johnbenedictnacua.vercel.app/).
 
 ## Features
 
@@ -55,13 +55,11 @@ macOS/Linux:
 cp .env.example .env.local
 ```
 
-For GitHub Pages, add those variable names under **Settings → Secrets and variables → Actions → Variables**. Vite variables are included in browser code: use only the Supabase publishable key, never a service-role key or Gemini API key. Keep provider secrets in Supabase Edge Function Secrets.
+For a Vercel deployment, add the same variables under **Project Settings → Environment Variables** and redeploy. Vite variables are included in browser code: use only the Supabase publishable key, never a service-role key or Gemini API key. Keep provider secrets in Supabase Edge Function Secrets.
 
-## Deploy to GitHub Pages
+## Deploy with Vercel
 
-The workflow in `.github/workflows/deploy-pages.yml` builds and deploys the site when changes are pushed to `main`, or when manually started from the GitHub Actions tab. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
-
-The production build uses the `/Portfolio/` base path. If you rename the GitHub repository, update the base path in `vite.config.js` to match.
+This repository is connected to Vercel. Vercel builds and deploys pushes to the production branch configured in the project’s **Settings → Git** page. The project uses Vite’s default root base path.
 
 ## Updating portfolio content
 
@@ -73,7 +71,7 @@ The production build uses the `/Portfolio/` base path. If you rename the GitHub 
 - Profile and contact copy: `src/components/screens/ProfileScreen.jsx` and `src/components/screens/ContactScreen.jsx`
 - Images and other static media: `public/assets/`
 
-For project images, place files in `public/assets/projects/` and use paths such as `assets/projects/example.png` in the project data. Keep asset paths relative so they also work under GitHub Pages' `/Portfolio/` path.
+For project images, place files in `public/assets/projects/` and use paths such as `assets/projects/example.png` in the project data.
 
 ## Controls
 
