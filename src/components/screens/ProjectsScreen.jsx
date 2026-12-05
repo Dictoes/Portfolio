@@ -53,7 +53,7 @@ function questMeta(project) {
 }
 
 function demoLabel(url) {
-  return url && url.includes("figma.com/proto") ? "OPEN PROTOTYPE ↗" : "VISIT WEBSITE ↗";
+  return url && url.includes("figma.com/proto") ? "OPEN PROTOTYPE" : "VISIT WEBSITE";
 }
 
 function ProjectDetail({ project, onClose }) {
